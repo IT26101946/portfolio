@@ -1,0 +1,186 @@
+/* Reset default browser spacing so boxes sit cleanly */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #0f172a; /* Deep dark blue */
+  color: #f8fafc;            /* Crisp off-white text */
+  line-height: 1.6;
+}
+
+/* Flexbox puts .logo on the left and .nav-links on the right */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 8%;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #38bdf8; /* Sky blue accent */
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 2rem;
+}
+
+.nav-links a:hover {
+  color: #38bdf8;
+}
+
+/* Hero Section Layout */
+.hero {
+  padding: 6rem 8%;
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #38bdf8;
+  color: #0f172a;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+/* Smooth scrolling when clicking navbar links */
+html {
+  scroll-behavior: smooth;
+}
+
+.section {
+  padding: 4rem 8%;
+  border-top: 1px solid #1e293b;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #38bdf8;
+}
+
+.section p {
+  max-width: 650px;
+  color: #cbd5e1;
+}
+
+/* CSS Grid: Automatically fits as many 280px+ cards per row as the screen allows */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background-color: #1e293b;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  transition: transform 0.2s ease;
+}
+
+/* Subtle lift effect when hovering over a card */
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.project-card h3 {
+  margin-bottom: 0.75rem;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  background-color: #0f172a;
+  color: #38bdf8;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+}
+
+.footer {
+  padding: 4rem 8%;
+  border-top: 1px solid #1e293b;
+  text-align: center;
+}
+
+.footer p {
+  color: #94a3b8;
+  margin: 1rem 0 2rem;
+}
+/* Theme Toggle Button Styling */
+.theme-btn {
+  background: transparent;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  margin-left: 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Smooth color fade when switching themes */
+body, .project-card, .navbar, .section, .footer {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* LIGHT MODE OVERRIDES (Active only when JS adds .light-mode to <body>) */
+body.light-mode {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+body.light-mode .navbar,
+body.light-mode .section,
+body.light-mode .footer {
+  border-color: #e2e8f0;
+}
+
+body.light-mode .nav-links a,
+body.light-mode .section p {
+  color: #334155;
+}
+
+body.light-mode .hero p,
+body.light-mode .project-card p,
+body.light-mode .footer p {
+  color: #475569;
+}
+
+body.light-mode .project-card {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .tag {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
