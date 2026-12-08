@@ -1,4 +1,3 @@
-/* Reset default browser spacing so boxes sit cleanly */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,114 +5,142 @@
 }
 
 body {
-  font-family: system-ui, sans-serif;
-  background-color: #0f172a; /* Deep dark blue */
-  color: #f8fafc;            /* Crisp off-white text */
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
   line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-/* Flexbox puts .logo on the left and .nav-links on the right */
+/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 8%;
+  padding: 1.25rem 8%;
   border-bottom: 1px solid #1e293b;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #38bdf8; /* Sky blue accent */
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .nav-links a {
   color: #cbd5e1;
   text-decoration: none;
-  margin-left: 2rem;
+  font-weight: 500;
 }
 
 .nav-links a:hover {
   color: #38bdf8;
 }
 
-/* Hero Section Layout */
-.hero {
-  padding: 6rem 8%;
-  max-width: 800px;
+.theme-btn {
+  background: none;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Hero & Sections */
+.hero,
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 8%;
 }
 
 .hero h1 {
-  font-size: 3rem;
+  font-size: 2.75rem;
   margin-bottom: 1rem;
 }
 
 .hero p {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: #94a3b8;
+  max-width: 600px;
   margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
 }
 
 .btn {
   display: inline-block;
   background-color: #38bdf8;
   color: #0f172a;
-  padding: 0.8rem 1.6rem;
-  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  background-color: #7dd3fc;
+}
+
+/* Project Filters & Grid */
+.filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.filter-btn {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
   font-weight: bold;
 }
-/* Smooth scrolling when clicking navbar links */
-html {
-  scroll-behavior: smooth;
-}
 
-.section {
-  padding: 4rem 8%;
-  border-top: 1px solid #1e293b;
-}
-
-.section h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  color: #38bdf8;
-}
-
-.section p {
-  max-width: 650px;
-  color: #cbd5e1;
-}
-
-/* CSS Grid: Automatically fits as many 280px+ cards per row as the screen allows */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
-  margin-top: 2rem;
 }
 
 .project-card {
   background-color: #1e293b;
-  padding: 1.5rem;
-  border-radius: 10px;
   border: 1px solid #334155;
-  transition: transform 0.2s ease;
-}
-
-/* Subtle lift effect when hovering over a card */
-.project-card:hover {
-  transform: translateY(-5px);
-  border-color: #38bdf8;
+  border-radius: 10px;
+  padding: 1.5rem;
 }
 
 .project-card h3 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .project-card p {
-  font-size: 0.95rem;
   color: #94a3b8;
-  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
 }
 
 .tag {
@@ -121,66 +148,55 @@ html {
   font-size: 0.8rem;
   background-color: #0f172a;
   color: #38bdf8;
-  padding: 0.3rem 0.7rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 4px;
 }
 
-.footer {
-  padding: 4rem 8%;
-  border-top: 1px solid #1e293b;
-  text-align: center;
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
 }
 
-.footer p {
-  color: #94a3b8;
-  margin: 1rem 0 2rem;
+.card-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-/* Theme Toggle Button Styling */
-.theme-btn {
-  background: transparent;
-  border: 1px solid #334155;
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin-top: 2rem;
+  gap: 0.75rem;
+}
+
+.contact-form label {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
   border-radius: 6px;
-  padding: 0.3rem 0.6rem;
-  margin-left: 1.5rem;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-family: inherit;
   font-size: 1rem;
-  cursor: pointer;
 }
 
-/* Smooth color fade when switching themes */
-body, .project-card, .navbar, .section, .footer {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* LIGHT MODE OVERRIDES (Active only when JS adds .light-mode to <body>) */
-body.light-mode {
-  background-color: #f8fafc;
-  color: #0f172a;
-}
-
-body.light-mode .navbar,
-body.light-mode .section,
-body.light-mode .footer {
-  border-color: #e2e8f0;
-}
-
-body.light-mode .nav-links a,
-body.light-mode .section p {
-  color: #334155;
-}
-
-body.light-mode .hero p,
-body.light-mode .project-card p,
-body.light-mode .footer p {
-  color: #475569;
-}
-
-body.light-mode .project-card {
-  background-color: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-}
-
-body.light-mode .tag {
-  background-color: #e0f2fe;
-  color: #0284c7;
-}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #38bdf8

@@ -3,66 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
+  <title>Nadil Perera | Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Box 1: Top Navigation Bar -->
   <header class="navbar">
     <div class="logo">NADIL PERERA</div>
     <nav class="nav-links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="contact.html">Contact</a>
       <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">☀️</button>
-    </nav>
     </nav>
   </header>
 
-  <!-- Box 2: Hero Introduction -->
   <section class="hero">
     <h1>Hi, I'm Nadil Perera.</h1>
     <p>University student exploring web development, design, and building cool things on the internet.</p>
     <a href="#projects" class="btn">See My Work</a>
   </section>
-  <!-- Box 3: About Section -->
+
   <section id="about" class="section">
     <h2>About Me</h2>
-    <p>I am currently studying ISE at SLIIT university. I enjoy solving problems, learning how web systems work under the hood, and using AI-assisted workflows to turn ideas into real projects.</p>
+    <p>I am currently studying at university and building practical web projects from scratch using HTML, CSS, and JavaScript.</p>
   </section>
 
-  <!-- Box 4: Projects Grid -->
   <section id="projects" class="section">
     <h2>Projects</h2>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="uni">Uni</button>
+    </div>
+
     <div class="projects-grid">
-      
-      <article class="project-card">
+      <article class="project-card" data-category="web">
         <h3>Interactive Web Card</h3>
         <p>A stateful UI component built from scratch using vanilla HTML, CSS, and JavaScript event listeners.</p>
-        <span class="tag">HTML / CSS / JS</span>
+        <div class="card-footer">
+          <span class="tag">HTML / CSS / JS</span>
+          <a href="https://github.com/it26101946" target="_blank" class="card-link">View Code →</a>
+        </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card" data-category="web">
         <h3>Personal Portfolio</h3>
-        <p>A responsive dark-mode portfolio site architected using Flexbox and CSS Grid.</p>
-        <span class="tag">Web Design</span>
+        <p>A responsive multi-page portfolio site with persistent Dark/Light mode, deployed live via GitHub Pages.</p>
+        <div class="card-footer">
+          <span class="tag">Web Design</span>
+          <a href="https://github.com/it26101946/portfolio" target="_blank" class="card-link">Source →</a>
+        </div>
       </article>
 
-      <article class="project-card">
-        <h3>Upcoming Uni Project</h3>
-        <p>Currently in development—building a practical tool to streamline student coursework.</p>
-        <span class="tag">In Progress</span>
+      <article class="project-card" data-category="uni">
+        <h3>University Coursework Tool</h3>
+        <p>Currently in development—building a practical web tool to streamline student tasks.</p>
+        <div class="card-footer">
+          <span class="tag">Uni Project</span>
+          <a href="https://github.com/it26101946" target="_blank" class="card-link">GitHub →</a>
+        </div>
       </article>
-
     </div>
   </section>
 
-  <!-- Box 5: Contact Footer -->
-  <footer id="contact" class="footer">
-    <h2>Get In Touch</h2>
-    <p>Want to collaborate or chat about tech? Reach out anytime.</p>
-    <a href="mailto:your.email@example.com" class="btn">Say Hello</a>
+  <footer class="footer">
+    <p>© 2026 Nadil Perera</p>
+    <div class="footer-links">
+      <a href="https://github.com/it26101946" target="_blank">GitHub</a>
+      <a href="contact.html">Contact</a>
+    </div>
   </footer>
 
   <script src="script.js"></script>
